@@ -1,0 +1,241 @@
+html{scroll-padding-bottom:100px;--gift-header:205px}
+html.locked{overflow:hidden;scroll-behavior:auto}
+body{color:#29454c;font:16px/1.5 Ubuntu,sans-serif;padding:0 0 105px;background:linear-gradient(180deg,#4F806B 0%,#719E89 14%,#BFD5C7 30%,#DCEAF1 45%,#E6EFF3 52%,#A9C9DC 66%,#D5E4E9 79%,#E7EDF0 88%,#FAF9F5 100%)}
+body:before{background:radial-gradient(ellipse at 70% 25%,#ffffff25,transparent 55%)}
+main{max-width:none;padding:0;margin:0;background:none;box-shadow:none;border:0;overflow:visible;outline:none}
+section{border:0;margin:0}
+#rest>section{max-width:1170px;margin:auto;padding:90px 5vw}
+h1,h2,h3{font-family:Rubik,sans-serif;font-weight:500;color:#29454c}
+h2{margin-bottom:28px}
+button{font-weight:500}
+.welcome-screen{z-index:1000;background:linear-gradient(135deg,#719e89,#bcd7d1 56%,#dceaf1)}
+.welcome-card{position:relative;box-shadow:0 20px 70px #29454c30;background:#faf9f5ed}
+.welcome-card[data-loading]{opacity:0}
+.welcome-card .primary{background:#4f806b}
+.welcome-card .eyebrow{color:#4f806b}
+.musicbar.playerbar{z-index:300}
+.winter-canopy{height:205px;margin:0;padding:0;overflow:hidden;background:none;border:0}
+
+.winter-canopy .logo{position:absolute;bottom:0;left:5vw;color:white;text-shadow:0 1px 6px #29454c;pointer-events:none}
+.lights{background:linear-gradient(90deg,transparent 46%,#435c5633 47% 54%,transparent 55%)}
+#locked-hint:not(:empty){position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:#faf9f5;color:#29454c;padding:10px 22px;border-radius:25px;z-index:290;box-shadow:0 6px 20px #29454c35}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.snow i{position:absolute;width:4px;height:4px;border-radius:100%;background:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-10px)}to{transform:translate(55px,102vh)}}
+#rhythm .panel,#battle .panel,#challenge{background:#faf9f5db;border:1px solid #fff;box-shadow:0 10px 25px #29454c12;border-radius:20px;padding:24px}
+#rhythm .metric{font:500 clamp(23px,2.6vw,35px) Rubik;color:#4f806b}
+#rhythm .grid,#battle,#rhythm .kpis{gap:20px}
+#battle{margin-top:26px}
+#battle .him{background:#4f806b}
+#battle .her{background:#a9c9dc}
+#battle .legend span:first-child{color:#365e4d}
+#battle .legend span:last-child{color:#325b72}
+#battle .barline{height:14px;margin:18px 0;transform:scaleX(0);transform-origin:left;transition:transform .9s ease-out}
+#battle .shown .barline{transform:scaleX(1)}
+#battle .legend,#rest .sub{font-size:14px}
+@media (hover: hover) { #heat button:hover:not(:focus) { filter: brightness(.9); } }
+.tapes{height:300px;position:relative;display:grid;place-items:center;overflow:hidden}
+.tapes span{font:500 25px Rubik;transform:translateY(105px)}
+.tapes:before,.tapes:after{content:"";position:absolute;width:110%;height:45px;background:linear-gradient(#fff6,transparent 35%,#0002 65%,#fff3),repeating-linear-gradient(120deg,#f7cc52 0 38px,#303b3a 38px 76px);box-shadow:0 8px 15px #29454c55;transform:rotate(11deg)}
+.tapes:after{transform:rotate(-11deg)}
+#challenge{text-align:center;min-height:200px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px}
+#challenge p,#challenge h3{width:100%;margin:0}
+#challenge button{background:#4f806b;color:white;min-width:90px}
+#challenge video{max-width:100%}
+@media(max-width:950px){#rhythm .kpis{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.welcome-card{animation:none}#battle .barline{transition:none}}
+.welcome-card{z-index:1}.winter-canopy .logo{bottom:4px;left:2vw}.winter-canopy .ornaments{z-index:1}
+.play-melody{position:absolute;right:2vw;bottom:1px;z-index:2;font-size:13px;padding:4px 12px;background:#faf9f5e8;border-radius:20px}.winter-canopy .logo{bottom:4px}.w-ornament{top:-7px}
+.playerbar .player-status.player-error{clip-path:none;width:auto;height:auto;overflow:visible;bottom:calc(100% + 8px);left:0;right:0;padding:8px;background:#faf9f5;color:#743b32;text-align:center;border-radius:14px}
+
+#battle .legend span {padding: 6px 9px; border-radius: 9px; align-self: start;}
+#battle .legend span.winner {font-weight: 700; background: #fff4d5; box-shadow: inset 0 0 0 1px #d1ae60;}
+#battle .result {display: flex;align-items: center;gap: 8px;font-weight: 700;font-size: 16px;margin-top: 14px;}
+#battle .result[class*="winner-"]::before {content: "★";color: #a37719;font-size: 21px;}
+#battle .winner-him {color: #285b46;}
+#battle .winner-her {color: #315d77;}
+#battle .barline .winner {box-shadow: inset 0 0 0 2px #e4c78a;}
+
+.welcome-open .snow, .welcome-open .lights {display:none}
+.welcome-open .fir-sprig { animation-play-state: paused; }
+/* Pointer clicks can move focus to another control after a dialog closes. */
+html.pointer-mode button:focus,
+html.pointer-mode :is(input, select, a, summary):focus,
+html.pointer-mode [tabindex]:focus {
+  outline: none !important;
+}
+button, input, select, a, summary { -webkit-tap-highlight-color: transparent; }
+html.locked #rest[inert] { visibility: hidden; }
+.welcome-screen .welcome-no {
+  border-radius: 12px;
+  transition: none;
+  z-index: 2;
+}
+.welcome-slot { z-index: 2; }
+.welcome-screen .welcome-actions .primary {
+  animation: none;
+  box-shadow: none;
+}
+.welcome-screen .welcome-card { overflow: visible; }
+.welcome-screen .welcome-actions { flex-direction: row; }
+.welcome-screen .welcome-slot {
+  position: absolute;
+  left: calc(50% + var(--yes-half, 48px) + clamp(18px, 6vw, 76px));
+}
+
+/* Still life on the welcome screen */
+.welcome-screen {
+  background:
+    radial-gradient(ellipse at 47% 40%, #d8e4d6 0, transparent 61%),
+    linear-gradient(125deg, #709b84, #afcdbb 47%, #c4dbe0);
+}
+.winter-still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --size: min(1vw, 1.65vh);
+}
+.winter-still img { position: absolute; user-select: none; }
+.still-fir { width: calc(28 * var(--size)); }
+.still-fir:first-child { left: -4%; top: -9%; transform: scaleX(-1) rotate(3deg); }
+.still-fir:nth-child(2) { top: -11%; right: -3%; transform: rotate(-4deg); }
+.still-cookie { top: 24%; left: 13%; width: calc(12.5 * var(--size)); transform: rotate(-14deg); }
+.still-cone { top: 16%; right: 12%; width: calc(9 * var(--size)); transform: rotate(36deg); }
+.still-cane { top: 32%; right: 17%; width: calc(11 * var(--size)); transform: rotate(-10deg); }
+.still-orange { width: calc(11.2 * var(--size)); left: 9%; bottom: 15%; }
+.still-cinnamon { width: calc(12.5 * var(--size)); left: 15.5%; bottom: 8%; transform: rotate(8deg); }
+.still-soldier { right: 13.5%; bottom: 9%; height: min(35vh, 25vw, 316px); transform: rotate(10deg); }
+.welcome-screen .welcome-card {
+  background: linear-gradient(148deg,#fffef9fa,#f5f8eff7);
+  border: 1px solid #fffefa;
+  border-radius: 30px;
+  box-shadow: 0 2px 4px #385b4630, 0 25px 70px -20px #193c3370;
+}
+.welcome-card > .eyebrow { font-size: 12px; letter-spacing: .16em; }
+.welcome-card .welcome-actions .primary { transition: none; }
+.welcome-card .welcome-zone { flex-shrink: 0; }
+.welcome-card h2 { height: 76px; }
+@media (max-width: 400px) { .welcome-card h2 { height: 66px; } }
+@media (max-height: 480px) { .welcome-card h2 { height: 44px; } }
+@media (max-height: 380px) { .welcome-card h2 { height: 32px; } }
+.welcome-card h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.034em; }
+.welcome-card > p { font-size: 17px; line-height: 1.5; color: #455f5d; }
+.welcome-card .welcome-wish { color: #3f6c59; font-weight: 500; }
+.welcome-card .welcome-actions { margin-top: 10px; }
+.welcome-card .welcome-actions .primary { padding-inline: 23px; }
+.welcome-card .welcome-no { background: #fffefa; border-color: #bacfc5; }
+.welcome-card .welcome-quiet { font-size: 14px; text-underline-offset: 3px; }
+@media (max-width: 1100px) {
+  .still-cookie { left: 6%; }
+  .still-orange { left: 3%; }
+  .still-cinnamon { left: 7%; }
+  .still-cone { right: 6%; }
+  .still-cane { right: 8%; }
+  .still-soldier { right: 5%; }
+}
+@media (max-width: 840px) {
+  .still-cookie { left: 1%; top: 12%; }
+  .still-cone { right: 1%; }
+  .still-cane { right: 1%; top: 33%; }
+  .still-soldier { right: 1%; bottom: 3%; height: min(31vh, 19vw); }
+  .still-orange { left: 1%; bottom: 6%; }
+  .still-cinnamon { left: 6%; bottom: 2%; }
+}
+@media (max-width: 700px) {
+  .winter-still { --size: max(0px, min(1.65vw, 1.05vh, (100dvh - 410px) / 36)); }
+  .still-cookie { top: 3%; left: 22%; }
+  .still-cane { top: 3%; right: 26%; }
+  .still-cone { top: 3%; right: 3%; }
+  .still-soldier { height: max(0px, min(22vh, 37vw, (100dvh - 410px) * .48)); right: 11%; bottom: 1%; }
+  .still-orange { left: 8%; bottom: 5%; }
+  .still-cinnamon { left: 20%; bottom: 2%; }
+  .welcome-screen .welcome-card>p { font-size: clamp(13px, 4vw, 15px); line-height: 1.35; }
+  .welcome-screen .welcome-card { padding-inline: 20px; height: min(410px, calc(100dvh - 24px)); }
+  .welcome-screen .welcome-slot { position: relative; left: auto; }
+  .welcome-screen .welcome-actions { gap: 24px; }
+}
+@media (max-width: 400px) {
+  .welcome-card h2 { min-height: 66px; }
+  .welcome-screen .welcome-card>p { flex-basis: 120px; min-height: 120px; max-height: 120px; }
+}
+@media (max-height: 380px) {
+  .welcome-screen .welcome-card { padding: 10px 14px; }
+  .welcome-screen .welcome-card h2 { min-height: 32px; font-size: 23px; }
+  .welcome-screen .welcome-card>p {
+    font-size: 13px; line-height: 1.25; flex-basis: 82px; min-height: 82px; max-height: 82px;
+  }
+  .welcome-card .welcome-zone { padding: 0; }
+  .welcome-card .welcome-actions { margin: 6px 0; }
+}
+
+/* The garland moves in layers. Needle detail and shadows are rasterized once. */
+.fir-border {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 165px;
+  pointer-events: none;
+}
+.fir-sprig {
+  position: absolute;
+  width: 235px;
+  top: calc(-123px + var(--drop));
+  transform-origin: center;
+  transform: translateX(-50%) scaleX(var(--mirror)) rotate(var(--angle));
+  animation: fir-wind 7s ease-in-out infinite alternate;
+}
+@keyframes fir-wind {
+  to { transform: translateX(-50%) scaleX(var(--mirror)) rotate(calc(var(--angle) + 2deg)); }
+}
+.winter-canopy .w-ornament {
+  --size: clamp(32px, 4.7vw, 64px);
+  width: min(5.4vw, 63px);
+  top: 0;
+}
+.winter-canopy .w-ornament::after {
+  height: calc(100% - var(--size) * .82);
+  background: linear-gradient(to bottom, transparent 8%, #f8e7b6 80%);
+}
+.winter-canopy .toy {
+  position: absolute;
+  height: var(--size);
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+.winter-canopy .toy-soldier .toy { height: calc(var(--size) * 1.37); }
+.winter-canopy .toy-soldier::after { height: calc(100% - var(--size) * 1.2); }
+.winter-canopy .toy-cone .toy { transform: translateX(-50%) rotate(36deg) scale(.85); }
+.winter-canopy .toy-cane .toy { transform: translateX(-50%) rotate(-28deg); }
+.winter-canopy .logo {left:6vw; font: 600 15px Rubik; letter-spacing:.09em; text-transform:uppercase;}
+.winter-canopy .play-melody {right:6vw; color:#224536; padding:6px 16px; font-size:14px;}
+@media (prefers-reduced-motion: reduce) { .fir-sprig { animation: none; } }
+@media (max-width: 850px) {
+  .fir-sprig { width: 211px; top: calc(-112px + var(--drop)); }
+}
+@media (max-width: 700px) {
+  html { --gift-header: 170px; --gift-player: 108px; }
+  .winter-canopy { height: var(--gift-header); }
+  .winter-canopy .ornaments, .winter-canopy .fir-border { top: -35px; }
+  .winter-canopy .logo { bottom: 12px; }
+  .musicbar.playerbar {
+    grid-template-columns: minmax(0,1fr) repeat(3,auto) auto;
+    grid-template-rows: auto auto;
+    padding: 8px 10px;
+    gap: 4px 6px;
+  }
+  .playerbar .track-title { grid-area: 1/1; }
+  .playerbar .transport:nth-of-type(1) { grid-area: 1/2; }
+  .playerbar .transport:nth-of-type(2) { grid-area: 1/3; }
+  .playerbar .transport:nth-of-type(3) { grid-area: 1/4; }
+  .playerbar .add-tracks { grid-area: 1/5; }
+  .playerbar .seek { grid-area: 2/1/3/5; }
+  .playerbar .track-time { grid-area: 2/5; }
+}
+@media (max-width: 380px) {
+  .winter-canopy .play-melody { padding-inline: 10px; font-size: 13px; }
+  .winter-canopy .logo { font-size: 13px; }
+  .playerbar .transport { width: 37px; height: 37px; min-width: 37px; min-height: 37px; }
+}

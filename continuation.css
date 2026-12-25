@@ -1,0 +1,58 @@
+/* A soft highlight stays within the button, without changing its hit area. */
+@keyframes invite-action {
+  0% { transform: translateX(0); opacity: 0; }
+  13% { opacity: .16; }
+  26%, 100% { transform: translateX(120%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.welcome-actions .primary, #album .ab-open, #challenge > button:only-of-type)[data-invite] {
+    position: relative;
+  }
+
+  button[data-invite]:not(.sonar-ring):where(.gift-continue, .ab-open, #challenge > button:only-of-type)::after {
+    content: "";
+    position: absolute;
+    inset: 2px auto 2px 0;
+    width: 45%;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse, #fff4ca 0%, transparent 72%);
+    opacity: 0;
+    animation: invite-action 5.4s ease-in-out .9s 2;
+  }
+
+  button[data-invite]:not(.sonar-ring):is(:hover, :active, :disabled, [hidden], [aria-disabled="true"])::after,
+  html:not(.pointer-mode) button[data-invite]:not(.sonar-ring):focus::after,
+  :is([hidden], [inert], [aria-hidden="true"]) button[data-invite]:not(.sonar-ring)::after {
+    animation-play-state: paused;
+    opacity: 0 !important;
+  }
+}
+
+.sonar-ring {
+  position: relative;
+  --sonar-color: #367a61;
+  --sonar-scale: 1.35;
+}
+#challenge .sonar-ring { --sonar-color: #2a7053; }
+.sonar-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--sonar-color);
+  opacity: 0;
+  pointer-events: none;
+  animation: sonar-pulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+@keyframes sonar-pulse {
+  0% { transform: scale(1); opacity: .65; }
+  100% { transform: scale(var(--sonar-scale)); opacity: 0; }
+}
+@media (max-width: 420px) {
+  .welcome-actions .sonar-ring { --sonar-scale: 1.18; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sonar-ring::after { animation: none; }
+}
