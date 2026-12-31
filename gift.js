@@ -15,8 +15,8 @@
   root.innerHTML = `
     <div class="gift-copy">
       <div class="gift-shelf">
-        <i class="gift-chain"></i><i class="gift-chain"></i>
-        <button class="gift-mail" aria-label="Перечитать письмо" hidden>${envelope()}</button>
+        <i class="gift-bracket"></i><i class="gift-bracket"></i><i class="gift-board"></i>
+        <button class="gift-mail" aria-label="Перечитать письмо" hidden></button>
         <span class="gift-note" role="status"></span>
       </div>
       <h1>Дедушка Мороз <span class="gift-nowrap">наконец-то</span> добрался до тебя в этом году и принёс заслуженный подарок, который ты так ждала, <span>скорее открывай его!</span></h1>
@@ -31,11 +31,11 @@
       </div>
       <span class="gift-toast" role="status"></span>
     </div>
+    <div class="gift-flight-layer" aria-hidden="true"><div class="gift-carrier" hidden>${envelope()}<i class="gift-reverse"></i></div></div>
     <div class="gift-scene" role="dialog" aria-label="Письмо для Лизы" hidden>
-      <div class="gift-shade"></div>
+      
       <div class="gift-stage">
-        <div class="gift-vortex" aria-hidden="true"></div>
-        <div class="gift-carrier">${envelope()}</div>
+
         <div class="gift-hammer-shadow" hidden></div>
         <button class="gift-hammer" aria-label="Молот. Двигай стрелками, нажми пробел для замаха" hidden>
           <i class="gift-head"></i><i class="gift-handle"></i>
@@ -67,18 +67,45 @@
   const hammer = find('.gift-hammer');
   const shadow = find('.gift-hammer-shadow');
   const instructions = find('.gift-instructions');
+  const playerBar = document.querySelector('.musicbar.playerbar');
+  function alignStage() {
+    if (playerBar) root.style.setProperty('--stage-bottom',
+      (document.documentElement.clientHeight - playerBar.getBoundingClientRect().top) + 'px');
+  }
+  if (playerBar) {
+    new ResizeObserver(alignStage).observe(playerBar);
+    window.addEventListener('resize', alignStage);
+    alignStage();
+  }
   let state = 'gifts';
   let toastTimer;
   let noteTimer;
   let restoredSections = false;
+
+  const lisa = boxes[1];
+  const lid = document.createElement('div');
+  lid.className = 'gift-lid';
+  lid.innerHTML = '<i class="gift-profile-edge"></i><i class="gift-profile-bow"></i>';
+  const opening = document.createElement('div');
+  opening.className = 'gift-opening-rim';
+  const boxBody = document.createElement('div');
+  boxBody.className = 'gift-open-body';
+  const boxArt = new Image();
+  boxArt.src = 'assets/decor/lisa-open.png';
+  boxArt.decode().catch(() => {});
+  for (const part of ['base', 'lid', 'bow', 'face']) {
+    const image = new Image();
+    image.src = 'assets/decor/lisa-' + part + '.png';
+    image.decode().catch(() => {});
+  }
 
   const grain = document.createElement('canvas');
   grain.width = grain.height = 144;
   const texture = grain.getContext('2d');
   const pixels = texture.createImageData(144, 144);
   for (let i = 0; i < pixels.data.length; i += 4) {
-    const value = 100 + Math.random() * 155;
-    pixels.data.set([value, value, value, 255], i);
+    const opacity = Math.random() * 155;
+    pixels.data.set([0, 0, 0, opacity], i);
   }
   texture.putImageData(pixels, 0, 0);
   root.style.setProperty('--gift-grain', 'url("' + grain.toDataURL() + '")');
@@ -302,7 +329,7 @@
     brush.fillStyle = light;
     brush.fillRect(0, 0, 72, 72);
 
-    let frame = 0, last = 0, visible = false, moving = false;
+    let frame = 0, last = 0, visible = false, moving = false, needsPaint = true;
     let pointer = null;
     let renderer = gpuRenderer(canvas, image, mesh);
     let software = false;
@@ -322,6 +349,7 @@
       canvas.width = lights.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
       canvas.height = lights.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
       glow.setTransform(lights.width / width, 0, 0, lights.height / height, 0, 0);
+      needsPaint = true;
       start();
     }
 
@@ -340,7 +368,8 @@
     }
 
     function active() {
-      return visible && !document.hidden && !document.body.classList.contains('welcome-open');
+      return visible && !document.hidden && !document.body.classList.contains('welcome-open') &&
+        (needsPaint || state === 'gifts' || state === 'stored');
     }
     function start() {
       if (!frame && active()) frame = requestAnimationFrame(paint);
@@ -348,8 +377,8 @@
     function paint(now) {
       frame = 0;
       if (!active()) return;
-      const interval = state === 'reading' ? 150 : moving ? 16 : 44;
-      if (now - last < interval && !reduced.matches) {
+      const interval = state === 'gifts' || state === 'stored' ? (moving ? 16 : 44) : 120;
+      if (!needsPaint && now - last < interval && !reduced.matches) {
         start();
         return;
       }
@@ -372,6 +401,7 @@
       mesh.update();
       renderer();
       drawLights(time);
+      needsPaint = false;
       if (!reduced.matches) start();
     }
 
@@ -405,6 +435,7 @@
       start();
     }).observe(host);
     window.addEventListener('gift-welcome-closed', start, { once: true });
+    root.addEventListener('gift-stored', start);
     document.addEventListener('visibilitychange', start);
     reduced.addEventListener('change', start);
   }
@@ -416,7 +447,7 @@
       window.addEventListener('gift-welcome-closed', prepare, {once:true});
     } else prepare();
   };
-  tree.src = window.giftTreeSource;
+  if (!root.hasAttribute('data-preview')) tree.src = window.giftTreeSource;
 
   function center(element) {
     const rect = element.getBoundingClientRect();
@@ -430,58 +461,60 @@
     animation.cancel();
   }
 
-  let swing = 0;
-  let velocity = 0;
-  let previousTime = 0;
-  const chains = shelf.querySelectorAll('.gift-chain');
-  function moveShelf(now) {
-    if (now - previousTime < 45) return requestAnimationFrame(moveShelf);
-    const dt = Math.min(.07, (now - previousTime) / 1000);
-    previousTime = now;
-    const active = !reduced.matches && !document.hidden && shelf.getBoundingClientRect().bottom > 0;
-    if (shelf.matches(':hover') && !mail.hidden) {
-      requestAnimationFrame(moveShelf);
-      return;
+  // Interpolate the three movements independently, leaving clearance before rotation.
+  const ease = t => {
+    t = clamp(t, 0, 1);
+    return t < .5 ? 4*t*t*t : 1 - 4*(1-t)**3;
+  };
+  function animateFlight(duration, render) {
+    if (reduced.matches) {
+      render(1);
+      return Promise.resolve();
     }
-    if (active) {
-      const wind = .23 * Math.sin(now * .002) + .12 * Math.sin(now * .0037);
-      velocity += (wind - 22 * swing - 1.9 * velocity) * dt;
-      swing += velocity * dt;
-    } else {
-      swing = velocity = 0;
-    }
-    const length = shelf.clientHeight * .86;
-    shelf.style.setProperty('--shelf-x', Math.round(length * Math.sin(swing) * 2) / 2 + 'px');
-    shelf.style.setProperty('--shelf-y', Math.round(length * (Math.cos(swing) - 1) * 2) / 2 + 'px');
-    for (const chain of chains) chain.style.transform = 'rotate(' + (-swing) + 'rad)';
-    requestAnimationFrame(moveShelf);
+    return new Promise(resolve => {
+      let start;
+      function tick(now) {
+        start ??= now;
+        const progress = Math.min(1, (now - start) / duration);
+        render(progress);
+        if (progress < 1) requestAnimationFrame(tick);
+        else resolve();
+      }
+      requestAnimationFrame(tick);
+    });
   }
-  window.addEventListener('gift-welcome-closed',()=>requestAnimationFrame(moveShelf),{once:true});
-  function rockShelf() {
-    if (!reduced.matches) velocity = .35;
-  }
-  shelf.addEventListener('pointerenter', rockShelf);
 
-  async function flight(endpoint, incoming) {
-    const from = center(endpoint);
-    const to = center(carrier);
-    const dx = from.x - to.x;
-    const dy = from.y - to.y;
-    const start = `translate(${dx}px, ${dy}px) scale(${from.width / to.width})`;
-    const middle = `translate(${dx * .44}px, ${dy * .66 - 55}px) rotate(${incoming ? -12 : 12}deg) scale(.78)`;
-    const path = [
-      { transform: start, opacity: 1 },
-      { transform: middle, offset: .52 },
-      { transform: 'translate(0, 0) rotate(-3deg) scale(1)', offset: .86 },
-      { transform: 'none' }
-    ];
-    if (incoming) {
-      path[0].transform += ' rotate(-8deg)';
-      path[1].transform += ' rotate(14deg)';
-    }
-    await motion(carrier, incoming ? path : path.reverse().map(frame => ({
-      ...frame, offset: frame.offset === undefined ? undefined : 1 - frame.offset
-    })), 1050, 'cubic-bezier(.39,.02,.21,1)');
+  lisa.append(opening, boxBody, lid);
+  async function openLid() {
+    await animateFlight(1800, p => {
+      const angle = ease(p) * 225;
+      lid.style.transform = `rotate(${angle}deg)`;
+    });
+  }
+
+  function updateShelfPose(animate = false) {
+    if (state !== 'stored') return;
+    const leaning = mail.matches(':hover') || mail.matches(':focus-visible');
+    window.placeEnvelope(carrier, mail, leaning, animate);
+  }
+  for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+    mail.addEventListener(event, () => updateShelfPose(true));
+  }
+  new ResizeObserver(() => updateShelfPose()).observe(shelf);
+  window.addEventListener('resize', () => updateShelfPose());
+
+  async function flyEnvelope(mode) {
+    carrier.hidden = false;
+    await window.flyEnvelope(carrier, mail, mode, stage);
+  }
+
+  async function retrieveLetter() {
+    showScene();
+    const flight = flyEnvelope('retrieve');
+    mail.hidden = true;
+    await flight;
+    carrier.classList.add('gift-cracked');
+    await readLetter();
   }
 
   async function readLetter() {
@@ -505,30 +538,28 @@
     next.hidden = true;
     carrier.classList.remove('gift-sunk');
     paper.classList.add('gift-folding');
-    await wait(490);
+    await wait(740);
     paper.hidden = true;
     paper.classList.remove('gift-folding');
     carrier.classList.remove('gift-open');
     await wait(540);
-    scene.classList.remove('gift-dark');
+    carrier.classList.remove('gift-cracked');
+
     const shelfTop = shelf.getBoundingClientRect().top;
     if (shelfTop < 0 || shelfTop > innerHeight - 160) {
       window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
       await wait(460);
     }
     mail.hidden = false;
-    mail.style.visibility = 'hidden';
-    shelf.classList.add('gift-lit');
-    await flight(mail, false);
+    await flyEnvelope('landing');
+    shelf.classList.add('has-letter');
     scene.hidden = true;
     background.forEach(item => { item.inert = false; });
     document.documentElement.classList.remove('gift-active');
-    mail.style.visibility = '';
-    rockShelf();
     state = 'stored';
+    root.dispatchEvent(new Event('gift-stored'));
     note.textContent = 'Твоё письмо всегда будет здесь';
     noteTimer = setTimeout(() => {
-      shelf.classList.remove('gift-lit');
       note.textContent = '';
     }, 3500);
     if (!restoredSections) {
@@ -536,16 +567,18 @@
       restoredSections = true;
     }
     mail.focus({ preventScroll: true });
+    updateShelfPose(true);
   }
 
   function showScene() {
+    alignStage();
     clearTimeout(noteTimer);
     note.textContent = '';
-    shelf.classList.remove('gift-lit');
+    shelf.classList.remove('has-letter');
     background.forEach(item => { item.inert = true; });
     document.documentElement.classList.add('gift-active');
     scene.hidden = false;
-    scene.classList.add('gift-dark');
+
     carrier.classList.remove('gift-sunk');
     scene.tabIndex = -1;
     scene.focus({ preventScroll: true });
@@ -554,13 +587,7 @@
   mail.addEventListener('click', async () => {
     if (state !== 'stored') return;
     state = 'returning';
-    showScene();
-    mail.style.visibility = 'hidden';
-    await flight(mail, true);
-    mail.hidden = true;
-    mail.style.visibility = '';
-    rockShelf();
-    readLetter();
+    await retrieveLetter();
   });
   next.addEventListener('click', storeLetter);
   scene.addEventListener('keydown', event => {
@@ -594,27 +621,39 @@
     toast.textContent = '';
     state = 'opening';
     box.classList.add('gift-opening');
-    await wait(700);
     showScene();
-    const from = center(box);
-    const to = center(carrier);
-    const dx = from.x - to.x;
-    const dy = from.y - to.y;
-    const spin = find('.gift-vortex');
-    spin.hidden = false;
-    await motion(carrier, [
-      { transform: `translate(${dx}px, ${dy}px) scale(.13) rotate(-40deg)` },
-      { transform: `translate(${dx * .6}px, ${dy * .3 - 65}px) scale(.45) rotate(31deg)` },
-      { transform: `translate(${dx * .2}px, ${dy * .4}px) scale(.76) rotate(-15deg)` },
-      { transform: 'translate(-8px,-8px) rotate(4deg) scale(1.02)' },
-      { transform: 'none' }
-    ], 1550, 'cubic-bezier(.17,.55,.33,1)');
-    spin.hidden = true;
+    // Measure with the live stage and the envelope at its natural CSS size.
+    carrier.hidden = false;
+    const launch = window.prepareGiftWind(carrier, box, stage);
+    await openLid();
+    await launch();
     boxes.forEach(item => { item.disabled = true; });
     state = 'hammer';
     playHammer();
   }
-  boxes.forEach(box => box.addEventListener('click', () => pickGift(box)));
+  if (root.hasAttribute('data-preview')) {
+    root.style.setProperty('--gift-photo', 'url("' + window.giftTreeSource + '")');
+    const toggle = document.querySelector('#toggle-lid');
+    let opened = false;
+    async function showGift() {
+      if (toggle.disabled) return;
+      toggle.disabled = true;
+      if (opened) {
+        lid.style.transform = 'rotate(0deg)';
+        lisa.classList.remove('gift-opening');
+      } else {
+        lisa.classList.add('gift-opening');
+        await openLid();
+      }
+      opened = !opened;
+      toggle.textContent = opened ? 'Закрыть коробку' : 'Открыть коробку';
+      toggle.disabled = false;
+    }
+    toggle.onclick = lisa.onclick = showGift;
+    showGift();
+  } else {
+    boxes.forEach(box => box.addEventListener('click', () => pickGift(box)));
+  }
 
   async function breakSeal() {
     state = 'breaking';
@@ -656,15 +695,34 @@
       const rect = bounds();
       return { x: target.x - rect.x, y: target.y - rect.y, radius: target.width / 2 };
     };
-    let pivot = getTarget();
-    let length = hammer.offsetHeight - hammer.offsetWidth * .22;
-    let x = pivot.x + Math.max(96, length + pivot.radius + hammer.offsetWidth * .5);
-    let y = pivot.y + length * .73;
-    let angle = -.55, rotation = 0, vx = 0, vy = 0;
+    let width, height, length, floor, leftEdge, rightEdge, x, y;
+    let angle = Math.PI, rotation = 0, vx = 0, vy = 0;
     let grabbed = false, shot = false, frame = 0, last = 0;
     let previous = null;
     let resting = true;
     const handle = hammer.querySelector('.gift-handle');
+    function measureFloor() {
+      const rect = bounds();
+      const bar = playerBar.getBoundingClientRect();
+      width = hammer.offsetWidth;
+      height = hammer.offsetHeight;
+      length = height * .875;
+      floor = bar.top - rect.top;
+      leftEdge = bar.left - rect.left + width * .6;
+      rightEdge = bar.right - rect.left - width * .6;
+    }
+    // The pivot is the end of the handle. Project both edges of the metal head.
+    function lowestEdge() {
+      const sine = Math.abs(Math.sin(angle)), cosine = Math.cos(angle);
+      return Math.max(width * .11 * sine,
+        width * .5 * sine + Math.max(-height * cosine, -height * .75 * cosine));
+    }
+    function standOnPlayer() {
+      angle = Math.PI;
+      x = clamp(getTarget().x + width * 3, leftEdge, rightEdge);
+      y = floor - lowestEdge();
+      rotation = vx = vy = 0;
+    }
     const head = () => ({
       x: x + length * Math.sin(angle),
       y: y - length * Math.cos(angle)
@@ -699,13 +757,11 @@
     }
 
     const draw = () => {
-      hammer.style.left = x + 'px';
-      hammer.style.top = y + 'px';
-      hammer.style.transform = `translate(-50%, -100%) rotate(${angle}rad)`;
+      hammer.style.transform = `translate(${x - width / 2}px, ${y - height}px) rotate(${angle}rad)`;
       const point = head();
-      shadow.style.left = point.x + 'px';
-      shadow.style.top = bounds().height - 48 + 'px';
-      shadow.style.opacity = clamp(.82 - (bounds().height - point.y) / 500, .14, .62);
+      shadow.style.left = clamp(point.x, leftEdge, rightEdge) + 'px';
+      shadow.style.top = floor - 2 + 'px';
+      shadow.style.opacity = clamp(.82 - (floor - point.y) / 500, .14, .62);
     };
 
     function tick(time) {
@@ -713,7 +769,6 @@
       const dt = clamp((time - last) / 1000, .004, .024);
       last = time;
       const rect = bounds();
-      const floor = rect.height - 56;
       const before = head();
       if (!grabbed) {
         vy += 1250 * dt;
@@ -732,8 +787,7 @@
       }
       angle += rotation * dt;
       const after = head();
-      const contact = after.y + hammer.offsetHeight * .12 * Math.abs(Math.cos(angle))
-        + hammer.offsetWidth * .48 * Math.abs(Math.sin(angle));
+      const contact = y + lowestEdge();
       if (contact > floor) {
         y -= contact - floor;
         rotation *= -.32;
@@ -755,7 +809,7 @@
       }
       draw();
       if (hits(before, dt)) return;
-      if (!grabbed && Math.abs(vy) < 12 && Math.abs(vx) < 12 && Math.abs(rotation) < .1) {
+      if (!grabbed && contact >= floor - 1 && Math.abs(vy) < 12 && Math.abs(vx) < 12 && Math.abs(rotation) < .1) {
         resting = true;
         return;
       }
@@ -774,6 +828,7 @@
       if (hammer.hasPointerCapture(event.pointerId)) hammer.releasePointerCapture(event.pointerId);
       hammer.classList.remove('gift-grabbed');
       previous = null;
+      start();
     }
     handle.addEventListener('pointerdown', event => {
       if (state !== 'hammer' || event.button !== 0 || shot) return;
@@ -794,7 +849,7 @@
       previous = { x: event.clientX, y: event.clientY, time: event.timeStamp };
       const oldHead = head();
       x += dx;
-      y += dy;
+      y = Math.min(y + dy, floor - lowestEdge());
       vx = clamp(dx / dt, -1500, 1500);
       vy = clamp(dy / dt, -1500, 1500);
       const tangent = dx * Math.cos(angle) + dy * Math.sin(angle);
@@ -814,7 +869,7 @@
         event.preventDefault();
         const [dx, dy] = arrows[event.key];
         x = clamp(x + dx * 18, 18, bounds().width - 18);
-        y = clamp(y + dy * 18, 18, bounds().height - 52);
+        y = clamp(y + dy * 18, 18, floor - lowestEdge());
         draw();
       }
       if (event.key === ' ' || event.key === 'Enter') {
@@ -828,21 +883,27 @@
           if (state === 'hammer') {
             cancelAnimationFrame(frame);
             resting = true;
-            angle = -.55;
-            rotation = vx = vy = 0;
+            standOnPlayer();
             draw();
           }
         }, 250);
       }
     });
-    window.addEventListener('resize', () => {
-      if (state !== 'hammer') return;
-      pivot = getTarget();
-      length = hammer.offsetHeight - hammer.offsetWidth * .22;
-      x = pivot.x + Math.max(96, length + pivot.radius + hammer.offsetWidth * .5);
-      y = pivot.y + length * .73;
+    function resizeHammer() {
+      if (state !== 'hammer') { floorObserver.disconnect(); return; }
+      const view = stage.getBoundingClientRect();
+      const layer = carrier.parentElement.getBoundingClientRect();
+      carrier.style.transform = `translate3d(${view.left + view.width/2 - layer.left}px,${view.top + view.height/2 - layer.top}px,0)`;
+      measureFloor();
+      if (resting) standOnPlayer();
+      else y = Math.min(y, floor - lowestEdge());
       draw();
-    });
+    }
+    const floorObserver = new ResizeObserver(resizeHammer);
+    floorObserver.observe(stage);
+    floorObserver.observe(playerBar);
+    measureFloor();
+    standOnPlayer();
     draw();
   }
 })();

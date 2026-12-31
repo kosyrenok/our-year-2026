@@ -96,10 +96,13 @@ html.gift-active { overflow: hidden; }
 #gift .gift-box:nth-child(3) { left: 46.5%; width: 12.5%; height: 10%; bottom: 1.5%; --tilt: -4deg; }
 #gift .gift-box:nth-child(4) { left: 59%; width: 12%; height: 12.5%; --tilt: 4deg; }
 #gift .gift-box:nth-child(5) { left: 71%; width: 24%; --tag-x: 47%; }
+#gift .gift-box[data-name="Лиза"] { --tag-y: 72%; }
+#gift .gift-box[data-name="Лиза"]::before { top: 39%; height: 34%; }
 #gift .gift-box:focus-visible { outline: none; }
 #gift .gift-box:focus-visible .gift-tag { outline: 3px solid #fff6bc; outline-offset: 3px; }
 #gift .gift-tag {
   position: absolute;
+  z-index: 4;
   left: var(--tag-x);
   top: var(--tag-y);
   width: max-content;
@@ -128,6 +131,7 @@ html.gift-active { overflow: hidden; }
 #gift .gift-box::before {
   content: '';
   position: absolute;
+  z-index: 3;
   top: 12%;
   left: calc(var(--tag-x) - 1.3em);
   width: .65em;
@@ -150,18 +154,9 @@ html.gift-active { overflow: hidden; }
 #gift .gift-box:not(:disabled):hover::after { opacity: .65; }
 #gift .gift-box:not(:disabled):hover .gift-tag { transform: translate(-50%, -60%) rotate(-13deg) scale(1.08); }
 #gift .gift-box:not(:disabled):active .gift-tag { transform: translate(-50%, -45%) scale(.95); }
-#gift .gift-opening::after { animation: gift-flash .7s ease both; }
-#gift .gift-opening .gift-tag { animation: gift-loosen .62s ease-out both; }
-#gift .gift-opening::before { opacity: 0; transition: opacity .32s; }
-@keyframes gift-flash {
-  45% { opacity: 1; transform: scale(1.1); }
-  to { opacity: 0; transform: scale(1.5); }
-}
-@keyframes gift-loosen {
-  30% { transform: translate(-50%, -80%) rotate(-18deg); }
-  58% { transform: translate(-50%, -135%) rotate(15deg); }
-  to { transform: translate(-50%, -220%) rotate(-25deg); opacity: 0; }
-}
+#gift .gift-opening::after, #gift .gift-opening:not(:disabled):hover::after { opacity: 0; }
+#gift .gift-opening .gift-tag { opacity: 1; }
+#gift .gift-opening::before { opacity: 1; z-index: 3; }
 #gift .gift-toast, #gift .gift-note {
   position: absolute;
   z-index: 3;
@@ -190,56 +185,63 @@ html.gift-active { overflow: hidden; }
   transform-origin: top center;
   z-index: 2;
 }
-#gift .gift-shelf::after {
+#gift .gift-board {
+  position: absolute;
+  inset: auto 0 0;
+  height: 13%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(2deg,#5e341b1c 0 1px,transparent 1px 4px),
+    linear-gradient(#c99058,#a36a36 55%,#73441b);
+  z-index: 1;
+}
+#gift .gift-board::before {
+  content: "";
+  position: absolute;
+  inset: -68% 1% 100%;
+  background: linear-gradient(#bc905d,#dfbb87);
+  clip-path: polygon(3% 0,97% 0,100% 100%,0 100%);
+}
+#gift .gift-bracket {
+  position: absolute;
+  left: 16%;
+  bottom: -22%;
+  width: 5.4%;
+  height: 26%;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg,#24272a,#484d50 42%,#303438 85%);
+}
+#gift .gift-bracket::before {
   content: '';
   position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  height: 14%;
-  border-radius: 4px;
-  background:
-    repeating-linear-gradient(1deg, #8153301a 0 1px, transparent 1px 4px),
-    linear-gradient(#ffefd4, #d6aa71 45%, #ac7144 53%, #815533);
-  box-shadow: 1px 6px 6px #34483d50;
-  transition: box-shadow .5s;
-}
-#gift .gift-shelf.gift-lit::after { box-shadow: 0 0 24px 11px #ffe0a1aa; }
-#gift .gift-chain {
-  position: absolute;
   top: 0;
-  left: 7%;
-  height: 89%;
-  transform-origin: 50% 5px;
-  width: 7px;
-  background: radial-gradient(ellipse 3px 6px at 50% 50%, transparent 46%, #5b584c 55%, #dedccf 70%, transparent 95%) center / 7px 9px;
+  left: 80%;
+  width: 110%;
+  height: 67%;
+  background: #292c2f;
+  clip-path: polygon(0 0,100% 0,0 100%);
 }
-#gift .gift-chain:nth-child(2) { left: auto; right: 7%; }
-#gift .gift-chain::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 32%, #fff, #acaa9f 45%, #5c5b50);
-  transform: translateX(-1.5px);
-}
+#gift .gift-bracket:nth-child(2) { left: auto; right: 16%; }
 #gift .gift-mail {
   position: absolute;
-  width: 47%;
-  height: 64%;
-  left: 26%;
-  bottom: 12%;
-  transition: transform .3s;
+  width: 68%;
+  aspect-ratio: 1.6;
+  left: 16%;
+  bottom: 16%;
+  cursor: pointer;
+  z-index: 2;
 }
-#gift .gift-shelf::after, #gift .gift-mail, #gift .gift-note {
-  translate: var(--shelf-x, 0px) var(--shelf-y, 0px);
+#gift .gift-shelf:not(.has-letter) .gift-mail { visibility: hidden; }
+#gift .gift-mail::before {
+  content: '';
+  position: absolute;
+  inset: 94% -6% -4%;
+  background: radial-gradient(ellipse, #382211c2, transparent 72%);
+  pointer-events: none;
 }
-#gift .gift-mail:hover { transform: translateY(-6%) rotate(-3deg); }
 
 #gift .gift-scene {
   position: fixed;
-  inset: 0 0 var(--gift-player, 90px);
+  inset: 0 0 var(--stage-bottom, var(--gift-player, 90px));
   z-index: 260;
   display: grid;
   place-items: center;
@@ -247,43 +249,42 @@ html.gift-active { overflow: hidden; }
   outline: none;
   user-select: none;
 }
-#gift .gift-shade {
-  position: absolute;
-  inset: 0;
-  background: #142b29ad;
-  opacity: 0;
-  transition: opacity .48s;
-}
-#gift .gift-dark .gift-shade { opacity: 1; }
 #gift .gift-stage {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  perspective: 1200px;
 }
-#gift .gift-vortex {
+#gift .gift-wind {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: calc(100% - var(--stage-bottom, 90px));
+  pointer-events: none;
+  z-index: 248;
+}
+#gift .gift-flight-layer {
   position: absolute;
-  width: min(86vw, 68vh);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  border-left-color: #fff7;
-  border-top-color: #fff5;
-  animation: gift-vortex 1.55s ease-out both;
-}
-@keyframes gift-vortex {
-  from { transform: translate(18vw, 20vh) rotate(0deg) scale(.2); }
-  to { transform: rotate(670deg) scale(1.2); opacity: 0; }
+  inset: 0;
+  pointer-events: none;
+  z-index: 250;
 }
 #gift .gift-carrier {
   position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 250;
   width: min(39vw, 54vh, 520px);
   aspect-ratio: 1.56;
   transition: opacity .45s, translate .48s ease-in;
-  transform-style: preserve-3d;
+  will-change: transform;
 }
-#gift .gift-carrier.gift-sunk { opacity: 0; translate: 0 30vh; }
+#gift .gift-carrier.gift-sunk { opacity: 0; translate: -50% calc(-50% + 30vh); }
+#gift .gift-paper-mesh {position:absolute;inset:0;pointer-events:none}
+#gift .gift-paper-3d {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gift .gift-paper-strip {position:absolute;top:0;height:100%;overflow:hidden}
 #gift .gift-envelope {
   position: absolute;
   inset: 0;
@@ -291,7 +292,15 @@ html.gift-active { overflow: hidden; }
   background: linear-gradient(137deg, #c89d66, #f3deae 27%, #edd5a0 55%, #c39761);
   box-shadow: 0 14px 24px #15231f35;
   border-radius: 2%;
-  transform-style: preserve-3d;
+}
+#gift .gift-open .gift-envelope { transform-style: preserve-3d; }
+#gift .gift-reverse {
+  position: absolute;
+  inset: 0;
+  border-radius: 2%;
+  background: linear-gradient(155deg,#f4dfb1,#e8c88a 70%,#ceaa73);
+  box-shadow: inset 0 0 0 1px #ba9569;
+  opacity: 0;
 }
 #gift .gift-envelope::before, #gift .gift-paper::before {
   content: '';
@@ -299,7 +308,6 @@ html.gift-active { overflow: hidden; }
   inset: 0;
   border-radius: inherit;
   background-image: var(--gift-grain);
-  mix-blend-mode: multiply;
   opacity: .16;
   pointer-events: none;
   z-index: 2;
@@ -329,7 +337,7 @@ html.gift-active { overflow: hidden; }
   text-align: center;
   letter-spacing: .2em;
 }
-#gift .gift-mail .gift-envelope::after { font-size: 9px; }
+
 #gift .gift-open .gift-flap { transform: rotateX(172deg); }
 #gift .gift-seal {
   position: absolute;
@@ -339,7 +347,7 @@ html.gift-active { overflow: hidden; }
   aspect-ratio: 1.12;
   transform: translate(-50%, -50%);
   z-index: 3;
-  filter: drop-shadow(0 3px 2px #743a2a80);
+  background: radial-gradient(ellipse at 52% 63%, #743a2a65 0 27%, transparent 63%);
 }
 #gift .gift-seal::before {
   content: '';
@@ -357,8 +365,8 @@ html.gift-active { overflow: hidden; }
   text-align: center;
   text-shadow: 1px 2px 0 #672018;
 }
-#gift .gift-mail .gift-seal::after, #gift .gift-cracked .gift-seal::after { content: none; }
-#gift .gift-cracked .gift-seal::before, #gift .gift-mail .gift-seal::before {
+#gift .gift-cracked .gift-seal::after { content: none; }
+#gift .gift-cracked .gift-seal::before {
   background: #8c3024;
   clip-path: polygon(9% 31%, 26% 18%, 36% 36%, 27% 47%, 44% 57%, 38% 69%, 8% 51%);
 }
@@ -373,6 +381,8 @@ html.gift-active { overflow: hidden; }
 }
 #gift .gift-hammer {
   position: absolute;
+  top: 0;
+  left: 0;
   width: min(4.0625vw, 6.5625vh, 50.3125px);
   height: min(9.375vw, 14.6875vh, 103.125px);
   transform-origin: 50% 100%;
@@ -450,10 +460,16 @@ html.gift-active { overflow: hidden; }
 }
 #gift .gift-instructions {
   position: absolute;
-  inset: auto 0 13px;
+  pointer-events: none;
+  top: calc(50% + min(12.5vw, 17.31vh, 167px) + 12px);
+  justify-self: center;
+  max-width: min(90vw, 520px);
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #fff4da;
   text-align: center;
   font: 500 clamp(13px, 1.1vw, 18px)/1.5 Ubuntu, sans-serif;
-  color: #fffbe5;
+  color: #503d29;
 }
 #gift .gift-paper {
   position: absolute;
@@ -482,7 +498,7 @@ html.gift-active { overflow: hidden; }
 #gift .gift-paper p { color: inherit; font: inherit; margin: 0 0 .6em; }
 #gift .gift-paper p:last-child { margin: 0; }
 #gift .gift-paper.gift-unfolding { animation: gift-unfold .92s cubic-bezier(.22,.57,.32,1) both; }
-#gift .gift-paper.gift-folding { animation: gift-unfold .49s ease-in reverse both; }
+#gift .gift-paper.gift-folding { animation: gift-unfold .74s ease-in-out reverse both; }
 @keyframes gift-unfold {
   from { transform: translateY(22%) scale(.32) rotate(2deg); opacity: 0; }
   53% { transform: translateY(-15%) scale(.67) rotate(-3deg); opacity: 1; }
@@ -515,5 +531,146 @@ html.gift-active { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   #gift *, #gift *::before, #gift *::after { transition: none !important; animation: none !important; }
-  #gift .gift-opening .gift-tag { opacity: 0; }
+}
+
+/* Both cutouts share the same coordinates in the 1110px tree photograph. */
+#gift .gift-opening-rim, #gift .gift-lid {
+  position: absolute;
+  pointer-events: none;
+  left: .17%;
+  top: -.05%;
+  width: 102.3%;
+  height: 54.6%;
+  background: url(assets/decor/lisa-base.png) center / 100% 100% no-repeat;
+}
+#gift .gift-lid {
+  background: none;
+  transform-origin: 98% 44%;
+  z-index: 2;
+}
+#gift .gift-lid .gift-profile-edge {
+  position: absolute;
+  display: block;
+  left: 1%;
+  top: 44%;
+  width: 97%;
+  height: 23%;
+  background:
+    linear-gradient(90deg, transparent 20%, #a66518 20.3%, #f1cd77 22%, #e4b65d 31%, #a56318 32%, transparent 32.4% 62%, #a66518 62.3%, #f1cd77 64%, #e4b65d 73%, #a56318 74%, transparent 74.4%),
+    linear-gradient(#ff7051 0%, #c40c08 12%, #ed1a0e 43%, #bd0d08 80%, #710804 100%);
+  box-shadow: inset 0 1px 2px #ffd19b88, inset 0 -1px 2px #5b0907;
+}
+#gift .gift-lid .gift-profile-bow {
+  position: absolute;
+  display: block;
+  inset: -4% 0 4%;
+  background: url(assets/decor/lisa-bow.png) center / 100% 100% no-repeat;
+}
+#gift .gift-lid .gift-lid-model {
+  position:absolute;
+  display:block;
+  left:-56.818%;
+  top:-60%;
+  width:227.273%;
+  height:220%;
+  pointer-events:none;
+}
+#gift .gift-open-body {
+  position: absolute;
+  left: 3%;
+  top: 24%;
+  width: 94%;
+  height: 79%;
+  z-index: 1;
+  pointer-events: none;
+  background: url(assets/decor/lisa-open.png) 50% 51% / 123% 122% no-repeat;
+  clip-path: polygon(7% 0, 93% 0, 100% 11%, 100% 97%, 98% 100%, 2% 100%, 0 97%, 0 11%);
+}
+#gift .gift-opening-rim {
+  mask-image: linear-gradient(to bottom, #000 0 77%, transparent 100%);
+}
+#gift .gift-opening-rim::before {
+  content: "";
+  position: absolute;
+  left: 2%;
+  top: 43%;
+  width: 94%;
+  height: 22%;
+  background: linear-gradient(165deg, #720904 0 24%, #390300 25% 55%, #850b07 56% 100%);
+  clip-path: polygon(12% 0, 99% 0, 96% 48%, 88% 100%, 8% 100%, 0 53%);
+  box-shadow: inset 0 2px 2px #e95735;
+}
+#gift .gift-lid > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  background: url(assets/decor/lisa-face.png) center / 100% 100%;
+}
+#gift .gift-lid .gift-lid-top {
+  width: 88%;
+  height: 155%;
+  background:
+    linear-gradient(90deg,transparent 42%,#f7c774 42%,#cb883b 58%,transparent 58%),
+    linear-gradient(transparent 42%,#f0b455 42%,#cb8535 58%,transparent 58%),
+    linear-gradient(130deg,#a0110b,#f13220 70%,#8f0604);
+}
+#gift .gift-lid .gift-lid-face {
+  width: 83%;
+  height: 37%;
+  border-radius: 1%;
+}
+#gift .gift-lid .gift-lid-face:nth-child(3) {
+  background: linear-gradient(90deg,#8c0b06,#ae0c09 40%,#cb8c42 40%,#b46f2b 57%,#a30b06 57%,#6c0804);
+  box-shadow: inset 0 2px 3px #ff9e7580, inset 0 -2px 3px #460a07;
+}
+#gift .gift-lid .gift-lid-bow {
+  width: 100%;
+  height: 100%;
+  background-image: url(assets/decor/lisa-bow.png);
+  transform-origin: 50% 50%;
+}
+#gift .gift-lid .gift-lid-photo {
+  inset: 0;
+  background-image: url(assets/decor/lisa-lid.png);
+}
+#gift .gift-opening-rim::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: 50%;
+  width: 82%;
+  height: 8%;
+  background: radial-gradient(ellipse, #39070280, transparent 72%);
+  opacity: var(--seat,0);
+}
+#gift .gift-opening .gift-tag { z-index: 3; }
+
+@media (max-width: 600px) {
+  #gift .gift-hammer { width: 28px; height: 60px; }
+  #gift .gift-note { top: 115%; left: 0; max-width: 20vw; padding: 5px; font-size: 11px; }
+  #gift .gift-instructions { font-size: 12px; }
+}
+
+
+
+#gift .gift-shelf::before {
+  content: "";
+  position: absolute;
+  inset: 8% 13% 15%;
+  background: radial-gradient(ellipse at 64% 70%, #122c2480, transparent 70%);
+  opacity: 0;
+  transition: opacity .6s;
+}
+#gift .gift-shelf.has-letter::before { opacity: .8; }
+#gift:has(.gift-shelf.has-letter) .gift-carrier .gift-envelope { box-shadow: none; }
+#gift .gift-carrier .gift-envelope {
+  box-shadow: 0 10px 16px #15231f54;
+}
+#gift .gift-carrier .gift-envelope::before { opacity: .16; }
+#gift .gift-shelf { height: min(12vh, 98px); }
+#gift .gift-copy { padding-top: min(110px, 14vh); }
+@media (max-width: 600px) {
+  #gift .gift-shelf { height: min(16vw, 78px); }
+  #gift .gift-copy { padding-top: 10px; }
 }

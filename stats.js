@@ -29,7 +29,7 @@ function chart(id,labels,values,colors){
  if(charts[id])charts[id].destroy();
  const area=id!=='week',ctx=$(id).getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,260);
  gradient.addColorStop(0,id==='hours'?'#80b8f5aa':'#40d5b899');gradient.addColorStop(1,'#b7eee930');
- charts[id]=new Chart($(id),{type:area?'line':'bar',data:{labels,datasets:[{data:values,backgroundColor:area?gradient:'#4F806B',borderColor:id==='hours'?'#477c98':'#4F806B',borderWidth:2,fill:area,tension:.38,pointRadius:id==='hours'?2:4,pointHoverRadius:6,borderRadius:6,maxBarThickness:40}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true}}}}});
+ charts[id]=new Chart($(id),{type:area?'line':'bar',data:{labels,datasets:[{data:values,backgroundColor:area?gradient:'#4F806B',borderColor:id==='hours'?'#477c98':'#4F806B',borderWidth:2,fill:area,tension:.38,pointRadius:id==='hours'?2:4,pointHitRadius:id==='monthly'?4:id==='hours'?3:1,pointHoverRadius:6,borderRadius:6,maxBarThickness:40}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true}}}}});
 }
 const monthNames=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 const wd=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -74,5 +74,14 @@ function render(){
  ];
  for(const [t,a,b,u] of pairs)compare($('battle'),t,a||0,b||0,u);
 }
-// Prepare the charts only when the gift unlocks the rest of the page.
-window.addEventListener('gift-sections-unlocked', render, {once:true});
+// Keep chart creation out of the last frame of the envelope flight.
+window.addEventListener('gift-sections-unlocked', () => {
+ const observer = new IntersectionObserver(entries => {
+   if (!entries.some(entry => entry.isIntersecting)) return;
+   observer.disconnect();
+   render();
+   window.dispatchEvent(new Event('gift-stats-ready'));
+ }, {rootMargin:'400px 0px'});
+ observer.observe($('rhythm'));
+ observer.observe($('battle-section'));
+}, {once:true});

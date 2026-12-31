@@ -178,9 +178,10 @@ const chimes = new Set();
     const dt = clamp((now - last) / 1000, .004, .04);
     last = now;
     for (const item of objects) {
-      const wind = reduced.matches ? 0 : Math.sin(now * .0012 + item.phase) * .18;
-      item.speed += (wind - 12 * item.angle) * dt;
-      item.speed *= Math.pow(.32, dt);
+      const wind = reduced.matches ? 0 : Math.sin(now * .0012 + item.phase) * .10;
+      const gravity = 1500 / item.length;
+      item.speed += (wind - gravity * Math.sin(item.angle)) * dt;
+      item.speed *= Math.exp(-1.15 * dt);
       item.angle = clamp(item.angle + item.speed * dt, -.72, .72);
     }
     const gap = Math.min(40, width * .05);

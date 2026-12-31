@@ -4,4 +4,5 @@ const finalQuestions = Array.from({length:20},(_,id)=>({
  options:[id+2,id+3,id+4].map(String),
  correct:1
 }));
-const finalVideo = '';
+const finalVideo = './assets/our-story.mp4';
+const requireFinalQuiz = false;

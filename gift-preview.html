@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подарок Лизы · крупный план</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="gift.css">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#68947f;color:white;font:500 16px Ubuntu,sans-serif}
+main {display:grid;grid-template-rows:1fr auto;height:100dvh;overflow:hidden}
+#gift[data-preview] {width:100%;height:100%;display:block;overflow:hidden;min-height:0}
+#gift[data-preview] .gift-tree {
+  width:min(295vw,330vh,3100px);max-width:none;position:absolute;
+  left:50%;top:50%;transform:translate(-38.75%,-87%);
+  background:var(--gift-photo) center/contain no-repeat;
+}
+#gift[data-preview] .gift-tree::before,#gift[data-preview] .gift-tree::after,
+#gift[data-preview] .gift-copy,#gift[data-preview] canvas,
+#gift[data-preview] .gift-box:not([data-name="Лиза"]) {display:none}
+#gift[data-preview] .gift-lid canvas {display:block}
+#gift[data-preview] .gift-tag {font-size:1.65cqw}
+#gift[data-preview] .gift-box::before {font-size:1.65cqw}
+#gift[data-preview] .gift-opening {perspective:160cqw}
+footer {display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#426e5a}
+footer button {background:#fff4d6;color:#283f35;border:0;border-radius:24px;font:inherit;padding:10px 16px;cursor:pointer}
+footer button:disabled {opacity:.55}
+footer output {width:100%;text-align:center;user-select:all;font-size:14px}
+#marks {position:absolute;inset:0;z-index:400;cursor:crosshair}
+#marks span {position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:white;background:#1467cc;border:2px solid white;pointer-events:none}
+#gift[data-preview] {position:relative}
+</style>
+</head>
+<body>
+<main>
+<section id="gift" data-preview></section>
+<footer>
+  <button id="toggle-lid" type="button">Открыть коробку</button>
+  <button id="undo" type="button" disabled>Убрать метку</button>
+  <output id="points">Нажми на деталь, чтобы отметить её</output>
+</footer>
+</main>
+<script src="letter.js"></script>
+<script src="assets/decor/tree.js"></script>
+<script src="envelope-flight.js"></script>
+<script src="gift.js"></script>
+<script>
+const tree = document.querySelector('.gift-tree');
+const marks = document.createElement('div');
+marks.id = 'marks';
+document.querySelector('#gift').append(marks);
+const undo = document.querySelector('#undo');
+const points = document.querySelector('#points');
+const toggle = document.querySelector('#toggle-lid');
+function updateMarks() {
+  const labels = Array.from(marks.children, marker => marker.dataset.point);
+  undo.disabled = !labels.length;
+  points.textContent = labels.length ? labels.join(' · ') : 'Нажми на деталь, чтобы отметить её';
+}
+marks.addEventListener('click', event => {
+  if (toggle.disabled) return;
+  const area = marks.getBoundingClientRect();
+  const photo = tree.getBoundingClientRect();
+  const marker = document.createElement('span');
+  marker.textContent = marks.childElementCount + 1;
+  marker.style.left = (event.clientX - area.left) / area.width * 100 + '%';
+  marker.style.top = (event.clientY - area.top) / area.height * 100 + '%';
+  const x = Math.round((event.clientX - photo.left) / photo.width * 1000);
+  const y = Math.round((event.clientY - photo.top) / photo.height * 1000);
+  marker.dataset.point = marker.textContent + ' (' + x + ', ' + y + ')';
+  marks.append(marker);
+  updateMarks();
+});
+undo.onclick = () => {
+  marks.lastElementChild?.remove();
+  updateMarks();
+};
+toggle.addEventListener('click', () => {
+  marks.replaceChildren();
+  updateMarks();
+});
+</script>
+</body>
+</html>

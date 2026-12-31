@@ -1,0 +1,19 @@
+.lights { width:22px; z-index:4; justify-content:space-around; background:none; }
+.lights::before { content:''; position:absolute; top:0; bottom:0; left:50%; width:1px; background:rgba(62,88,68,.48); }
+.lights .bulb { position:relative; display:block; flex:none; width:8px; height:12px; border-radius:50% 50% 45% 45%; background:hsl(var(--h) 88% 75%); box-shadow:0 0 7px 2px hsl(var(--h) 85% 65% / .58), inset 1px 1px 2px #fff9; animation:garland-colors 8s ease-in-out infinite alternate; animation-delay:var(--d); }
+.lights .bulb::before { content:''; position:absolute; top:-3px; left:2px; width:4px; height:3px; border-radius:1px; background:#7d7557; }
+@keyframes garland-colors { 0% { filter:hue-rotate(0deg); opacity:.82; } 50% { opacity:1; } 100% { filter:hue-rotate(90deg); opacity:.82; } }
+@keyframes garland-twinkle { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+html[data-garland="warm"] .lights .bulb { background:#ffe4a1; box-shadow:0 0 8px 2px #ffd67b99, inset 1px 1px 2px #fff; animation:none; }
+html[data-garland="twinkle"] .lights .bulb { animation:garland-twinkle 3.8s ease-in-out infinite; animation-delay:var(--d); }
+html[data-garland="off"] .lights { display:none; }
+.garland-control { position:fixed; right:18px; bottom:calc(100px + env(safe-area-inset-bottom)); z-index:295; font:500 13px Ubuntu,system-ui,sans-serif; color:#31534b; }
+.garland-toggle { display:flex; align-items:center; gap:6px; min-height:38px; padding:7px 12px; border:1px solid #c5dad1; border-radius:22px; background:#fffdf3ef; color:#31534b; box-shadow:0 4px 16px #29454c22; }
+.garland-toggle.is-off { color:#75817d; }
+.garland-panel { position:absolute; right:0; bottom:calc(100% + 8px); width:215px; padding:13px; border:1px solid #d5e5dc; border-radius:14px; background:#fffdf8; box-shadow:0 8px 24px #29454c30; }
+.garland-panel[hidden] { display:none; }
+.garland-panel label { display:block; margin:0 0 7px; font-size:12px; font-weight:700; }
+.garland-panel select { width:100%; padding:9px; color:#294e44; background:white; border:1px solid #c5dad1; border-radius:8px; font:inherit; }
+.welcome-open .garland-control { display:none; }
+@media(max-width:600px) { .lights { width:14px; } .lights .bulb { width:6px; height:9px; } .lights .bulb::before { left:1px; } .garland-control { right:10px; bottom:calc(105px + env(safe-area-inset-bottom)); } }
+@media(prefers-reduced-motion:reduce) { .lights .bulb { animation:none!important; } }

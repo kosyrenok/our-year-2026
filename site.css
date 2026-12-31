@@ -41,7 +41,7 @@ button{font-weight:500}
 #challenge{text-align:center;min-height:200px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px}
 #challenge p,#challenge h3{width:100%;margin:0}
 #challenge button{background:#4f806b;color:white;min-width:90px}
-#challenge video{max-width:100%}
+#challenge video{width:100%;max-height:calc(100svh - 140px);background:#000;border-radius:12px}
 @media(max-width:950px){#rhythm .kpis{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.welcome-card{animation:none}#battle .barline{transition:none}}
 .welcome-card{z-index:1}.winter-canopy .logo{bottom:4px;left:2vw}.winter-canopy .ornaments{z-index:1}
@@ -207,6 +207,9 @@ html.locked #rest[inert] { visibility: hidden; }
 }
 .winter-canopy .toy-soldier .toy { height: calc(var(--size) * 1.37); }
 .winter-canopy .toy-soldier::after { height: calc(100% - var(--size) * 1.2); }
+.picker-transport{display:flex;align-items:center;gap:8px;margin:12px 0}
+.picker-transport .picker-now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.picker-transport .transport{flex:none;width:38px;height:38px;min-width:38px;padding:0;border-radius:50%}
 .winter-canopy .toy-cone .toy { transform: translateX(-50%) rotate(36deg) scale(.85); }
 .winter-canopy .toy-cane .toy { transform: translateX(-50%) rotate(-28deg); }
 .winter-canopy .logo {left:6vw; font: 600 15px Rubik; letter-spacing:.09em; text-transform:uppercase;}

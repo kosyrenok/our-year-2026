@@ -1,13 +1,18 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b20"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><title>Наш 2026</title>
+<script>if(location.hash.startsWith('#pair-resume=')){try{const s=decodeURIComponent(location.hash.slice(13));const p=JSON.parse(s);if(p.version===1&&p.answers&&typeof p.answers==='object')sessionStorage.setItem('pair-pending-resume-v1',s)}catch(e){}finally{history.replaceState(null,'',location.pathname+location.search)}}</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="original.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="gift.css">
 <link rel="stylesheet" href="album.css">
 <link rel="stylesheet" href="continuation.css">
+<link rel="stylesheet" href="pair-survey.css">
+<link rel="stylesheet" href="garland.css">
+<link rel="stylesheet" href="playback.css">
 </head><body><script src="welcome.js"></script>
 <div class="lights left" aria-hidden="true"></div><div class="lights right" aria-hidden="true"></div>
+<div class="garland-control"><button type="button" class="garland-toggle" aria-expanded="false" aria-controls="garland-panel" aria-label="Настроить гирлянду">✦ <span>Гирлянда</span></button><div class="garland-panel" id="garland-panel" hidden><label for="garland-mode">Режим гирлянды</label><select id="garland-mode"><option value="color">Плавная смена цветов</option><option value="warm">Тёплый свет</option><option value="twinkle">Мягкое мерцание</option><option value="off">Выключена</option></select></div></div>
 <main id="main-content" tabindex="-1">
 <header class="winter-canopy"><div class="fir-border" aria-hidden="true"></div><div class="ornaments"></div><span class="logo">✦ Наш 2026</span></header>
 <section id="gift"></section>
@@ -15,7 +20,7 @@
 <div id="rest" inert>
 <section id="album"></section>
 <section id="rhythm"><h2>Ритм нашей переписки</h2><div id="kpis" class="kpis"></div><div class="grid"><div class="panel wide"><h3>Активность по месяцам</h3><div class="chart"><canvas id="monthly"></canvas></div><p id="peaks" class="sub"></p></div><div class="panel"><h3>Часы общения</h3><div class="chart"><canvas id="hours"></canvas></div></div><div class="panel"><h3>Дни недели</h3><div class="chart"><canvas id="week"></canvas></div></div><div class="panel wide"><h3>Тепловая карта</h3><p class="sub">День недели × час. Нажми на ячейку для числа сообщений.</p><div id="heat"></div><p id="heatinfo" class="sub" aria-live="polite"></p></div></div></section>
-<section id="test"><h2>Тест</h2><div class="tapes"><span>В разработке</span></div></section>
+<section id="test"><div id="pair-survey"></div></section>
 <section id="battle-section"><h2>Наши достижения в переписке</h2><p>Еловый — Ванька, морозный голубой — Самосвёкла.</p><div id="battle" class="battle"></div></section>
 <section id="final"><h2>Финальное видео</h2><div id="challenge" aria-live="polite"></div></section>
 </div></main>
@@ -24,10 +29,12 @@
 <script src="stats.js"></script>
 <script src="player.js"></script>
 <script src="site.js"></script>
+<script src="garland.js"></script>
 <script src="canopy.js"></script>
-<script src="letter.js"></script><script src="assets/decor/tree.js"></script><script src="gift.js"></script>
+<script src="letter.js"></script><script src="assets/decor/tree.js"></script><script src="assets/vendor/three.min.js"></script><script src="paper-textures.js"></script><script src="paper-physics.js"></script><script src="envelope-flight.js"></script><script src="gift-wind.js"></script><script src="gift.js"></script>
 <script src="album.js"></script>
 <script src="questions.js"></script>
 <script src="final.js"></script>
 <script src="continuation.js"></script>
+<script src="pair-questions.js"></script><script src="pair-survey.js"></script><script>PairSurvey.mount(document.getElementById('pair-survey'),'guest');</script>
 </body></html>

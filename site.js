@@ -31,7 +31,6 @@
    hint.textContent='';
    document.documentElement.classList.remove('locked');
    window.dispatchEvent(new Event('gift-sections-unlocked'));
-   document.querySelectorAll('.comparison').forEach(card=>observer.observe(card));
  };
  document.documentElement.classList.add('locked');
  const observer=new IntersectionObserver(entries=>{
@@ -40,6 +39,9 @@
      observer.unobserve(entry.target);
    }
  });
+ window.addEventListener('gift-stats-ready',()=>{
+   document.querySelectorAll('.comparison').forEach(card=>observer.observe(card));
+ },{once:true});
  const snow=document.createElement('div');
  snow.className='snow';
  snow.setAttribute('aria-hidden','true');

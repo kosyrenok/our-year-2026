@@ -1,5 +1,6 @@
 (()=>{
  window.giftVisited=false;
+ try { if (sessionStorage.getItem('pair-pending-resume-v1')) { window.giftMusicChoice=false; return; } } catch (_) {}
  const html = document.documentElement;
  html.classList.add('pointer-mode');
  document.addEventListener('pointerdown', () => html.classList.add('pointer-mode'), true);

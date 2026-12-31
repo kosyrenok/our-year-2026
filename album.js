@@ -109,7 +109,7 @@
     button.innerHTML = '<canvas width="160" height="70"></canvas>';
     drawKey(button.firstElementChild, id);
     find(i < 6 ? '.ab-left' : '.ab-right').append(button);
-    button.onclick = () => tryKey(button, id === 7);
+    button.onclick = () => tryKey(button, id === 5);
     return button;
   });
   lock.onclick = find('.ab-chain').onclick = () => {
@@ -125,7 +125,8 @@
   const ctx = canvas.getContext('2d');
   const branches = [-1, 1].flatMap(side => [-1, 1].map(slope =>
     Array.from({length: 14}, (_, i) => ({
-      x: side * (5 + i * 3.57), y: slope * i * 2.14,
+      x: side * (5 + i * 3.57 - Math.max(0, i - 11) * .8),
+      y: slope * (i * 2.14 + Math.max(0, i - 11) * .65),
       z: 0, vx: 0, vy: 0, vz: 0, mass: i === 0 ? 5 : 1
     }))
   ));
@@ -169,6 +170,9 @@
           ctx.save();
           ctx.translate(point.x, point.y);
           ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x));
+          // The last links curve around the side of the cover.
+          const wrapped = Math.max(0, (i - 10) / 3);
+          ctx.scale(1 - Math.min(.68, wrapped * .68), 1 - Math.min(.25, wrapped * .25));
           ctx.drawImage(rings[parity], -5, -3.5, 10, 7);
           ctx.restore();
         }
