@@ -395,6 +395,6 @@ html:not(.pointer-mode) #album .ab-key:focus-visible canvas {
   #album .ab-key { width: 95%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion-full) #album *, html:not(.motion-full) #album *::before { transition-duration: 0s !important; }
+  #album *, #album *::before { transition-duration: 0s !important; }
 }
 

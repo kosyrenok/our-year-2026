@@ -3,7 +3,7 @@
   const photos = (window.albumPhotos || []).slice(0, 160);
   const totalPages = Math.max(2, Math.ceil(photos.length / 2));
   const total = Math.ceil(totalPages / 2);
-  const reduced = window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = ms => reduced.matches ? 0 : ms;
   const wait = ms => new Promise(done => setTimeout(done, duration(ms)));
   const find = selector => root.querySelector(selector);

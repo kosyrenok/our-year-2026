@@ -24,7 +24,7 @@
  let motion;
  let destination;
  let returning = false;
- const reduced = () => (window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)')).matches;
+ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
  // Work in viewport coordinates. The slot stays in layout even during flight.
  function edgeDistance(x, y, rect) {
@@ -191,13 +191,6 @@
  const observer=new ResizeObserver(syncButtons);observer.observe(yes);
  no.tabIndex=0;
  slot.append(no);actions.append(yes,slot);zone.append(actions,quiet);
- if (window.siteMotion?.system.matches) {
-   const label=make('label','welcome-motion');
-   const toggle=document.createElement('input');toggle.type='checkbox';
-   toggle.addEventListener('change',()=>window.siteMotion.setFullMotion(toggle.checked));
-   label.append(toggle,document.createTextNode(' На устройстве ограничена анимация. Показать все анимации подарка'));
-   zone.append(label);
- }
  card.append(badge,heading,copy,zone);overlay.append(card);
  card.setAttribute('data-loading','');
  document.body.append(overlay);document.body.classList.add('welcome-open');syncButtons();yes.focus();

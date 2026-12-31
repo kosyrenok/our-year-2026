@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const reduced = window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const art = name => 'assets/decor/' + name + '.webp';
 

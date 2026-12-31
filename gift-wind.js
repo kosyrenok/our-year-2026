@@ -338,7 +338,7 @@
       const r = stage.getBoundingClientRect(), o = layer.getBoundingClientRect();
       return 'translate3d(' + (r.left + r.width/2 - o.left) + 'px,' + (r.top + r.height/2 - o.top) + 'px,0)';
     };
-    if ((window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)')).matches) return () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {
       carrier.hidden = false;
       carrier.style.transform = resting();
     };

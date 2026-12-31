@@ -2,7 +2,7 @@
   'use strict';
 
   const root = document.querySelector('#gift');
-  const reduced = window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const wait = ms => new Promise(resolve => setTimeout(resolve, reduced.matches ? 0 : ms));
   const names = ['Ваня', 'Лиза', 'Мама', 'Папа', 'Тася'];

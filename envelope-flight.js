@@ -114,7 +114,7 @@
     const start = currentPitch(carrier);
     tilts.get(carrier)?.cancel();
     carrier.style.transform = goal;
-    if (!animate || (window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)')).matches) return;
+    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const frames = Array.from({length: 13}, (_, i) => ({
       transform: at(mix(start, pitch, i / 12))
     }));
@@ -164,7 +164,7 @@
         wind:'rotateY('+gust*4+'deg) rotateX('+gust*3+'deg)'
       };
     };
-    const reduced = (window.siteMotion?.preference || matchMedia('(prefers-reduced-motion: reduce)')).matches;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const endpoint = frame(1);
     carrier.style.transform = endpoint.transform;
     if (reduced) return Promise.resolve();
