@@ -26,7 +26,7 @@
 #reward .rw-bridge{font-size:17px;text-align:center;margin:0;max-width:680px}
 #reward .rw-document{position:relative;overflow:hidden;padding:clamp(22px,5vw,52px);max-width:940px;margin:auto}
 #reward .rw-document:before{content:'✦';display:block;text-align:center;color:var(--rw-gold);font-size:27px;margin-bottom:16px}
-#reward .rw-document-head{text-align:center;border-bottom:1px solid #b6e3d354;padding-bottom:25px;margin-bottom:28px}
+#reward .rw-document-head{display:block;text-align:center;border-bottom:1px solid #b6e3d354;padding-bottom:25px;margin-bottom:28px}
 #reward .rw-document-head p{color:#f2d291;margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 #reward .rw-document-head h3{font-size:clamp(23px,4vw,32px);max-width:750px;margin:auto}
 #reward .rw-parties{display:grid;grid-template-columns:1fr 1fr;gap:30px}
