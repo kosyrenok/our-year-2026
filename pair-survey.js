@@ -176,12 +176,13 @@
           return;
         }
         try{
-          const response=await fetch('/api/pair/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+          const endpoint=location.hostname==='kosyrenok.github.io'?'https://nash-malenkiy-god.moonlitleopard9.chatgpt.site/api/pair/submit':'/api/pair/submit';
+          const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
           const result=await response.json();
           if(!response.ok || !result.author)throw new Error();
           ready.remove();showComparison(payload.answers,result.author,result.test);
         }catch{
-          status.textContent='Не удалось отправить анкету. Проверь, что локальный сервер и Telegram-бот запущены, и попробуй ещё раз. Ответы останутся в черновике.';
+          status.textContent='Не удалось отправить анкету. Проверь подключение к интернету и попробуй ещё раз. Ответы останутся в черновике.';
           show.disabled=false;
         }
       };
