@@ -16,4 +16,4 @@ html[data-garland="off"] .lights { display:none; }
 .garland-panel select { width:100%; padding:9px; color:#294e44; background:white; border:1px solid #c5dad1; border-radius:8px; font:inherit; }
 .welcome-open .garland-control { display:none; }
 @media(max-width:600px) { .lights { width:14px; } .lights .bulb { width:6px; height:9px; } .lights .bulb::before { left:1px; } .garland-control { right:10px; bottom:calc(105px + env(safe-area-inset-bottom)); } }
-@media(prefers-reduced-motion:reduce) { .lights .bulb { animation:none!important; } }
+@media(prefers-reduced-motion:reduce) { html:not(.motion-full) .lights .bulb { animation:none!important; } }
