@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="pair-survey.css">
 <link rel="stylesheet" href="garland.css">
 <link rel="stylesheet" href="playback.css">
+<link rel="stylesheet" href="reward.css">
 </head><body><script src="welcome.js"></script>
 <div class="lights left" aria-hidden="true"></div><div class="lights right" aria-hidden="true"></div>
 <div class="garland-control"><button type="button" class="garland-toggle" aria-expanded="false" aria-controls="garland-panel" aria-label="Настроить гирлянду">✦ <span>Гирлянда</span></button><div class="garland-panel" id="garland-panel" hidden><label for="garland-mode">Режим гирлянды</label><select id="garland-mode"><option value="color">Плавная смена цветов</option><option value="warm">Тёплый свет</option><option value="twinkle">Мягкое мерцание</option><option value="off">Выключена</option></select></div></div>
@@ -23,8 +24,9 @@
 <section id="test"><div id="pair-survey"></div></section>
 <section id="battle-section"><h2>Наши достижения в переписке</h2><p>Еловый — Ванька, морозный голубой — Самосвёкла.</p><div id="battle" class="battle"></div></section>
 <section id="final"><h2>Финальное видео</h2><div id="challenge" aria-live="polite"></div></section>
+<section id="reward" aria-labelledby="reward-title"></section>
 </div></main>
-<script src="data.js"></script>
+<script src="data.js?v=20261231"></script>
 <script src="chart.js"></script>
 <script src="stats.js"></script>
 <script src="player.js"></script>
@@ -36,5 +38,6 @@
 <script src="questions.js"></script>
 <script src="final.js"></script>
 <script src="continuation.js"></script>
+<script src="reward.js"></script>
 <script src="pair-questions.js"></script><script src="pair-survey.js"></script><script>PairSurvey.mount(document.getElementById('pair-survey'),'guest');</script>
 </body></html>
